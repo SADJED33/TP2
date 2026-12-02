@@ -3,7 +3,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from grades import clean_grades, average, mention
+from grades import clean_grades, average, mention, max_grade
 
 
 # ---- clean_grades ----
@@ -45,3 +45,16 @@ def test_mention_moyen():
 def test_mention_bien():
     assert mention(14) == "Bien"
     assert mention(20) == "Bien"
+
+
+# ---- max_grade ----
+def test_max_grade_normal():
+    assert max_grade([10, 15, 12]) == 15
+
+
+def test_max_grade_single():
+    assert max_grade([7]) == 7
+
+
+def test_max_grade_empty():
+    assert max_grade([]) is None

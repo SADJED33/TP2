@@ -23,3 +23,10 @@ def mention(avg):
         return "Moyen"
     return "Bien"
 
+
+
+def max_grade(values):
+    """Retourne la plus grande note ou None."""
+    if not values:
+        return None
+    return max(values)
